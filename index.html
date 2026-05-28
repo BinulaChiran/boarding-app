@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Boarding App</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon.png">
     <meta name="theme-color" content="#ffffff">
 </head>
 
@@ -121,6 +123,16 @@
 
     <!-- Core logic and UI rendering -->
     <script src="app.js"></script>
+    <script>
+        // Register Service Worker for PWA Offline Support
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('Service Worker Registered Successfully', reg.scope))
+                    .catch(err => console.error('Service Worker Registration Failed', err));
+            });
+        }
+    </script>
 </body>
 
 </html>
